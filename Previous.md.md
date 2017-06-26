@@ -80,3 +80,79 @@ Expanded amount of DC that goes into manifests in a sprint a month or so ago. Al
 5 robots machines. deploy assembly + accessioning on. All are good. Could push through a lot more content there.
 
 Starting to look at bigger accessioning jobs. Can deploy multiple robots on multiple machines. 
+
+Indexing for SDR Rough Notes
+----------------------------
+
+SDR indexing:
+
+Release Tag in Argo
+Robot sees that and publishes to PURL
+Checkout "releaseData" here: https://purl.stanford.edu/dx799rr1936.xm
+Service (?) trolling PURL filesystem to look for new things
+Add this to API application called ‘purl-fetcher’
+That same example hree: https://purl-fetcher.stanford.edu/purls/druid:dx799rr1936
+API application has changes endpoint that takes some params that show the latest changes since x time: https://purl-fetcher.stanford.edu/docs/changes 
+Docs for the API here: https://github.com/sul-dlss/purl-fetcher 
+Then “DiscoveryDispatcher" queries purl-fetcher and "dispatches" index calls to "sw-indexer". 
+These dispatches basically say "index this, delete that"
+Then the sw-indexer does that indexing work
+No idea if this is current though: https://consul.stanford.edu/display/GRYPHONDOR/SDR+Discovery+Release+Management
+
+Doesn’t include: 
+- release tag generation in Argo
+- PURL info
+- Which robots publish to purl (common-accessioning?)
+- SW thumbnails management (where does embed call for files?)
+
+
+Hydrus:
+
+Hydrus -- better known as SDR Online Deposit
+- GUI: http://sdr.stanford.edu
+- Code: https://github.com/sul-dlss/hydrus
+- Machine: ?
+- Users: ? (Auth used with devise)
+
+User:
+- Creates a Collection, Object, other…
+    - Requirements, profile, etc. is a mess
+- dor-services gem
+    - Hydrus:GenericObject.register_dor_object()
+    - Dor::RegistrationService.register_object(params)
+    - https://github.com/sul-dlss/dor-services/blob/master/lib/dor/services/registration_service.rb#L48
+        - Required param: :object_type, :label
+        - Optional param: metadata_source
+        - source_id     = params[:source_id] || {}
+        - other_ids     = params[:other_ids] || {}
+        - tags          = params[:tags] || []
+        - collection    = params[:collection]
+        - APO object
+        - Builds metadata
+        - Sets workflow priority
+        - Creates ‘seed’ data stream for each object
+        - Initiates workflow (passed with)
+        - Asserts content model in fedora
+        - Adds relationship to parent in fedora
+        - Saves
+    - Looks up PID
+    - Removes coll.remove_relationship :has_model, 'info:fedora/afmodel:Dor_Collection' in fedora
+    - Asserts fedora coll.assert_content_model to Hydrus-specific
+    - Sets type
+    - Creates Hydrus event
+    - :object_type       => obj_typ,
+    -       :admin_policy      => apo_pid,
+    -       :source_id         => { proj => "#{obj_typ}-#{user_string}-#{tm}" },
+    -       :label             => proj,
+    -       :tags              => ["Project : #{proj}"],
+    -       :initiate_workflow => [Dor::Config.hydrus.app_workflow],
+    - Is this the workflow? https://github.com/sul-dlss/hydrus/blob/master/config/assemblyWF_hydrus.xml
+        - <?xml version="1.0"?>
+	<workflow>
+	  <process name="start-assembly"        priority="80" status="completed" lifecycle="pipelined"/>
+	  <process name="jp2-create"            priority="80" status="skipped"/>
+	  <process name="checksum-compute"      priority="80" status="waiting"/>
+	  <process name="exif-collect"          priority="80" status="waiting"/>
+	  <process name="accessioning-initiate" priority="80" status="waiting"/>
+	</workflow>
+    - 
