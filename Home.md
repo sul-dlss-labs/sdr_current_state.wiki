@@ -1,5 +1,8 @@
 # SDR Current Analysis Working Group Meetings Info
 
+- [General Work Plan](https://github.com/cmh2166/sdr_current_state/blob/master/WORKPLAN.md)
+- [Group Scope / Overview](https://github.com/cmh2166/sdr_current_state/blob/master/README.md)
+
 ## Meeting Agenda / Notes
 
 - [Previous Meeting Notes](Previous)
