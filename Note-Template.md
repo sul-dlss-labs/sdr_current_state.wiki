@@ -1,5 +1,8 @@
 # SDR Current State Analysis: [Topic]
 Date, Time
+
+https://stanford.zoom.us/j/4167209074
+
 ---
 ## Attendees
 
@@ -7,7 +10,7 @@ Date, Time
 
 ## Agenda
 
-* ... 
+* ...
 * Questions, Comments, Issues
 * Confirm Next Meeting
 
