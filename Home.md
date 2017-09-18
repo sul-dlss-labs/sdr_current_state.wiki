@@ -9,6 +9,9 @@
 - [July 13, 2017, 4 PM: Goobi, Pre-Assembly, Staging Filesystems, Legacy Collections](2017-07-13)
 - [July 14, 2017, 11 AM: Staging Filesystems, Hydrus, ETDs, WAS (if time)](2017-07-14)
 - [July 20, 2017, 4 PM: Dor Services+](2017-07-20)
+
+[notes eaten by the dog]
+
 - [Sept. 21, 2017 / PURL+: PURL, Stacks](2017-09-21)
 - [Sept. 28, 2017 / PURL+: PURL-fetcher, Wowza](2017-09-28)
 - [Oct. 5 / Argo+: Argo](2017-10-05)
