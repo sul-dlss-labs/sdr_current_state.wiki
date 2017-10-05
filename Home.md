@@ -14,8 +14,8 @@
 
 - [Sept. 21, 2017 / PURL+: PURL, Stacks](2017-09-21)
 - [Sept. 28, 2017 / PURL+: PURL-fetcher, Wowza](2017-09-28)
-- [Oct. 5 / Argo+: Argo](2017-10-05)
-- [Oct. 12 / Argo+: Argo cont., Modsulator](2017-10-12)
+- [Oct. 5 / PURL+: PURL-fetcher](2017-10-05)
+- [Oct. 12 / Argo+: Argo, Modsulator](2017-10-12)
 - [Oct. 19 / Argo+: Dor Indexing App, Dor Camel Routes, Modsulator](2017-10-19)
 - [Oct. 26 / Object Analytics Current State](2017-10-26)
 - [Nov. 2 / SDR-Preservation Core, SDR-Services-App](2017-11-02)
